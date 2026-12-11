@@ -875,7 +875,7 @@ button.tag:hover {
 }
 
 .sec-head--tight {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .sec-label {
@@ -957,8 +957,8 @@ button.tag:hover {
 
 .case {
     position: relative;
-    margin-bottom: 12vh;
-    padding: 42px;
+    margin-bottom: 8vh;
+    padding: clamp(24px, 4vh, 36px) clamp(26px, 3vw, 40px);
     background: linear-gradient(160deg, var(--bg-card), var(--bg-2) 75%);
     border: 1px solid var(--border);
     border-radius: 18px;
@@ -1017,7 +1017,7 @@ button.tag:hover {
     z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 44px;
+    gap: clamp(32px, 3.6vw, 48px);
     align-items: center;
 }
 
@@ -1051,22 +1051,22 @@ button.tag:hover {
     font-weight: 300;
     font-size: 17px;
     color: var(--text-dim);
-    margin: 10px 0 22px;
+    margin: 10px 0 clamp(14px, 2.4vh, 22px);
 }
 
 .case-text {
     color: var(--text);
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.75;
     margin-bottom: 12px;
 }
 
 .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 44px;
-    margin: 24px 0 20px;
-    padding: 18px 0;
+    gap: 12px 40px;
+    margin: clamp(12px, 2vh, 18px) 0 clamp(12px, 2vh, 16px);
+    padding: clamp(10px, 1.8vh, 14px) 0;
     border-block: 1px solid var(--border);
 }
 
@@ -1090,7 +1090,7 @@ button.tag:hover {
 }
 
 .case .tags {
-    margin-bottom: 28px;
+    margin-bottom: clamp(14px, 2.4vh, 22px);
 }
 
 .case-links {
@@ -1232,7 +1232,7 @@ button.tag:hover {
     grid-template-columns: 38px minmax(0, 1fr) auto;
     gap: 14px;
     align-items: baseline;
-    padding: 14px 12px;
+    padding: 12px 12px;
     text-align: left;
     font: inherit;
     color: var(--text-dim);
@@ -1398,8 +1398,8 @@ button.tag:hover {
 .xpanel-body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 6px 26px 24px;
+    gap: 10px;
+    padding: 4px 24px 20px;
 }
 
 .xpanel-top {
@@ -1431,7 +1431,7 @@ button.tag:hover {
 
 .xpanel-summary {
     font-size: 13px;
-    line-height: 1.85;
+    line-height: 1.75;
     color: var(--text-dim);
 }
 
@@ -1465,18 +1465,57 @@ button.tag:hover {
 @media (min-width: 1024px) {
     .js .explorer {
         display: grid;
-        grid-template-columns: minmax(280px, 0.4fr) minmax(0, 1fr);
-        gap: 48px;
-        align-items: start;
+        grid-template-columns: minmax(280px, 0.42fr) minmax(0, 0.9fr);
+        gap: 44px;
+        align-items: stretch;
     }
 
     .js .xlist {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .js .xlist li {
+        display: flex;
+        flex: 1 1 0;
+        max-height: 116px;
+    }
+
+    .js .xlist li[hidden] {
+        display: none;
+    }
+
+    .js .xrow {
+        flex: 1;
+        align-items: center;
+        padding-block: 0;
+    }
+
+    .js .xrow-name {
+        font-size: 20px;
+    }
+
+    .js .xpanel-media {
+        flex: 1 0 auto;
+        aspect-ratio: auto;
+        max-height: none;
+        min-height: clamp(240px, 42vh, 400px);
+    }
+
+    .js .xpanel-media img {
+        position: absolute;
+        inset: 0;
+    }
+
+    .js .xpanel-actions {
+        margin-top: auto;
     }
 
     .js .xstage {
         position: sticky;
         top: 88px;
+        align-self: start;
         gap: 0;
     }
 
@@ -1502,6 +1541,7 @@ button.tag:hover {
 
 .explorations {
     padding-top: 0;
+    padding-bottom: calc(var(--section-pad) * 0.65);
 }
 
 .xplr {
@@ -1514,8 +1554,8 @@ button.tag:hover {
     display: grid;
     grid-template-columns: 44px minmax(180px, 0.9fr) minmax(0, 2fr) minmax(160px, 1fr) 20px;
     gap: 22px;
-    align-items: baseline;
-    padding: 20px 10px;
+    align-items: center;
+    padding: 11px 10px;
     border-bottom: 1px solid var(--border);
     transition: background 0.3s, padding 0.35s var(--ease), opacity 0.9s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s);
 }
@@ -1606,7 +1646,7 @@ button.tag:hover {
 
 .wcard-cover {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
     background: radial-gradient(circle at 25% 20%, var(--accent-soft), transparent 60%), var(--bg-3);
 }
@@ -1640,8 +1680,8 @@ button.tag:hover {
 .wcard-body {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px 22px 22px;
+    gap: 8px;
+    padding: 16px 20px 18px;
     flex: 1;
 }
 
@@ -1663,7 +1703,7 @@ button.tag:hover {
 
 .wcard p {
     font-size: 12px;
-    line-height: 1.75;
+    line-height: 1.65;
     color: var(--text-dim);
     flex: 1;
 }
@@ -1689,15 +1729,16 @@ button.tag:hover {
 }
 
 .wcard--featured .wcard-cover {
-    flex: 0 0 56%;
+    flex: 0 0 50%;
     aspect-ratio: auto;
-    min-height: 300px;
+    min-height: 220px;
+    max-height: 300px;
 }
 
 .wcard--featured .wcard-body {
     justify-content: center;
-    padding: 32px 38px;
-    gap: 14px;
+    padding: 24px 32px;
+    gap: 10px;
 }
 
 .wcard--featured h3 {
@@ -2387,6 +2428,7 @@ dialog.palette {
         flex: none;
         aspect-ratio: 16 / 9;
         min-height: 0;
+        max-height: none;
     }
 
     .wcard--featured .wcard-body {
@@ -2475,7 +2517,7 @@ dialog.palette {
         grid-template-columns: 30px minmax(0, 1fr) 18px;
         grid-template-areas: "n name arrow" "n desc desc";
         gap: 6px 14px;
-        padding: 18px 4px;
+        padding: 12px 4px;
     }
 
     .xplr-n {
@@ -2570,5 +2612,47 @@ dialog.palette {
 
     .ticker-track {
         animation: none;
+    }
+}
+
+/* Featured cases: original balance, but a compact footer row so the card isn't padded out with dead space */
+@media (min-width: 1024px) {
+    .case-body {
+        margin-top: clamp(10px, 1.6vh, 16px);
+    }
+
+    .case-body .case-text:last-child {
+        margin-bottom: 0;
+    }
+
+    .case-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 28px;
+        margin-top: clamp(14px, 2.2vh, 20px);
+        padding-top: clamp(12px, 2vh, 18px);
+        border-top: 1px solid var(--border);
+    }
+
+    .case-foot .stats {
+        order: 1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        gap: 12px 32px;
+    }
+
+    .case-foot .tags {
+        order: 2;
+        flex-basis: 100%;
+        margin: 0;
+    }
+
+    .case-foot .case-links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        margin: 0;
     }
 }

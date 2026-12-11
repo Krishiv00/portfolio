@@ -193,7 +193,9 @@ export const featured = [
             { value: 1, label: 'CSS file of tokens' },
         ],
         tags: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask'],
-        links: [{ label: 'Visit the site', url: 'https://elvinnn.com', icon: icons.arrow }],
+        links: [
+            { label: 'Visit the site', url: 'https://elvinnn.com', icon: icons.arrow },
+        ],
         media: {
             type: 'site',
             title: 'elvinnn.com',
@@ -216,7 +218,9 @@ export const featured = [
             { value: 3, label: 'ways to play' },
         ],
         tags: ['C++', 'SFML', 'Bitboards', 'Lazy SMP', 'UCI'],
-        links: [{ label: 'View on GitHub', url: 'https://github.com/Krishiv00/Chess', icon: icons.github }],
+        links: [
+            { label: 'View on GitHub', url: 'https://github.com/Krishiv00/Chess', icon: icons.github },
+        ],
         media: {
             type: 'image',
             title: 'Chess++',
@@ -257,7 +261,9 @@ export const projects = [
         ],
         image: { src: 'assets/images/mario.webp', alt: 'Super Mario Bros NES clone in C++ - pixel-accurate rendering with authentic physics' },
         tags: ['games', 'reverse-engineering'],
-        links: [{ label: 'GitHub', url: 'https://github.com/Krishiv00/Super-Mario-Bros-2', icon: icons.github }],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00/Super-Mario-Bros-2', icon: icons.github },
+        ],
     },
     {
         id: 'glim',
@@ -289,7 +295,9 @@ vertices.Draw();
 window.Display(); // That's it.`,
         },
         tags: ['graphics', 'games'],
-        links: [{ label: 'GitHub', url: 'https://github.com/Krishiv00/GLIM', icon: icons.github }],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00/GLIM', icon: icons.github },
+        ],
     },
     {
         id: 'fluid-sim',
@@ -302,7 +310,9 @@ window.Display(); // That's it.`,
         ],
         image: { src: 'assets/images/fluid-sim.webp', alt: 'Real-time SPH fluid simulation built in C++ and OpenGL' },
         tags: ['graphics', 'performance'],
-        links: [{ label: 'GitHub', url: 'https://github.com/Krishiv00/fluid-sim', icon: icons.github }],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00/fluid-sim', icon: icons.github },
+        ],
     },
     {
         id: 'graph-plotter',
@@ -315,7 +325,9 @@ window.Display(); // That's it.`,
         ],
         image: { src: 'assets/images/graph.webp', alt: 'Mathematical graph plotter built in C++ with real-time expression parsing' },
         tags: ['graphics', 'parsing'],
-        links: [{ label: 'GitHub', url: 'https://github.com/Krishiv00/Graph-Plotter', icon: icons.github }],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00/Graph-Plotter', icon: icons.github },
+        ],
     },
     {
         id: 'terrain',
@@ -328,7 +340,9 @@ window.Display(); // That's it.`,
         ],
         image: { src: 'assets/images/terrain.webp', alt: 'Isometric procedural terrain generator in C++ with real-time noise parameter controls' },
         tags: ['graphics', 'performance'],
-        links: [{ label: 'GitHub', url: 'https://github.com/Krishiv00', icon: icons.github }],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00', icon: icons.github },
+        ],
     },
 ];
 

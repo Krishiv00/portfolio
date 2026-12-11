@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0e13">
-    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__pf)document.documentElement.classList.remove('js')},4000);</script>
+    <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.__pf) document.documentElement.classList.remove('js') }, 4000);</script>
 
     <!-- Icon -->
     <link rel="icon" type="image/x-icon" href="{{ site.basePath }}/favicon.ico">
@@ -18,9 +19,9 @@
     <meta name="keywords" content="{{ site.keywords }}">
     <meta name="author" content="{{ site.author }}">
     <link rel="canonical" href="{{ site.url }}">
-{% if site.googleSiteVerification %}
+    {% if site.googleSiteVerification %}
     <meta name="google-site-verification" content="{{ site.googleSiteVerification }}" />
-{% end %}
+    {% end %}
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ site.url }}">
@@ -43,14 +44,17 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css?v={{ v('assets/css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-{% if site.gtag %}
+    {% if site.gtag %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gtag }}"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '{{ site.gtag }}');</script>
-{% end %}
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', '{{ site.gtag }}');</script>
+    {% end %}
 </head>
+
 <body>
 
     <a class="skip" href="#main">Skip to content</a>
@@ -58,11 +62,13 @@
     <!-- Navigation -->
     <nav id="navbar">
         <div class="nav-inner">
-            <a class="nav-logo" href="#about" aria-label="Back to top">{{ profile.name.initials }}<span class="cursor-blink">_</span></a>
+            <a class="nav-logo" href="#about" aria-label="Back to top">{{ profile.name.initials }}<span
+                    class="cursor-blink">_</span></a>
             <ul class="nav-links">
-{% each nav as item, i %}
-                <li><a href="{{ item.href }}"><span class="nav-n">{{ String(i + 1).padStart(2, '0') }}</span>{{ item.label }}</a></li>
-{% end %}
+                {% each nav as item, i %}
+                <li><a href="{{ item.href }}"><span class="nav-n">{{ String(i + 1).padStart(2, '0') }}</span>{{
+                        item.label }}</a></li>
+                {% end %}
             </ul>
             <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -72,339 +78,387 @@
 
     <div class="mobile-menu" id="mobileMenu">
         <ul>
-{% each nav as item %}
+            {% each nav as item %}
             <li><a href="{{ item.href }}" class="mobile-link">{{ item.label }}</a></li>
-{% end %}
+            {% end %}
         </ul>
     </div>
 
     <main id="main">
 
-    <!-- Hero -->
-    <section id="about" class="hero">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="wrap hero-inner">
-            <div class="hero-copy">
-                <p class="hero-kicker" data-reveal><span class="t-prompt">$</span>{{ profile.greeting }}<span class="cursor-blink">_</span></p>
-                <h1 class="hero-name" aria-label="{{ profile.name.first }} {{ profile.name.last }}">
-                    <span class="hn-line">{{ profile.name.first }}</span>
-                    <span class="hn-line"><em>{{ profile.name.last }}</em></span>
-                </h1>
-                <p class="hero-role" data-reveal style="--d:.45s">{{ md(profile.tagline[0]) }}</p>
-{% if profile.tagline.length > 1 %}
-                <p class="hero-sub" data-reveal style="--d:.55s">{% each profile.tagline.slice(1) as line %}{{ md(line) }}{% if !loop.last %}<br>{% end %}{% end %}</p>
-{% end %}
-                <div class="hero-cta" data-reveal style="--d:.65s">
-{% each profile.buttons as b %}
-                    <a href="{{ b.href }}" class="btn btn--{{ b.style }}" data-magnetic><span>{{ b.label }}</span></a>
-{% end %}
-                </div>
-            </div>
-
-            <div class="hero-side" data-reveal="scale" style="--d:.3s">
-                <div class="term" data-tilt>
-                    <div class="term-bar">
-                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                        <span class="term-title">{{ profile.terminal.host }} ~ $</span>
-                    </div>
-                    <div class="term-body">
-                        <p class="tl"><span class="t-prompt">$</span><span class="t-cmd">whoami</span></p>
-                        <p class="tl tl-out">{{ profile.terminal.whoami }}</p>
-                        <p class="tl"><span class="t-prompt">$</span><span class="t-cmd">cat about.txt</span></p>
-                        <p class="tl tl-out tl-about">{{ md(profile.terminal.about) }}</p>
-                        <p class="tl"><span class="t-prompt">$</span><span class="t-cmd typed-cmd"></span><span class="cursor-blink">▋</span></p>
+        <!-- Hero -->
+        <section id="about" class="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-kicker" data-reveal><span class="t-prompt">$</span>{{ profile.greeting }}<span
+                            class="cursor-blink">_</span></p>
+                    <h1 class="hero-name" aria-label="{{ profile.name.first }} {{ profile.name.last }}">
+                        <span class="hn-line">{{ profile.name.first }}</span>
+                        <span class="hn-line"><em>{{ profile.name.last }}</em></span>
+                    </h1>
+                    <p class="hero-role" data-reveal style="--d:.45s">{{ md(profile.tagline[0]) }}</p>
+                    {% if profile.tagline.length > 1 %}
+                    <p class="hero-sub" data-reveal style="--d:.55s">{% each profile.tagline.slice(1) as line %}{{
+                        md(line) }}{% if !loop.last %}<br>{% end %}{% end %}</p>
+                    {% end %}
+                    <div class="hero-cta" data-reveal style="--d:.65s">
+                        {% each profile.buttons as b %}
+                        <a href="{{ b.href }}" class="btn btn--{{ b.style }}" data-magnetic><span>{{ b.label
+                                }}</span></a>
+                        {% end %}
                     </div>
                 </div>
-{% if profile.photo %}
-                <div class="avatar">
-                    <img src="{{ profile.photo.src }}" alt="{{ profile.photo.alt }}" width="{{ profile.photo.width }}" height="{{ profile.photo.height }}">
-                </div>
-{% end %}
-            </div>
-        </div>
-        <a class="scroll-cue" href="#featured" aria-label="Scroll down"><span>scroll</span><i></i></a>
-    </section>
 
-    <div class="ticker" aria-label="Skills">
-        <div class="ticker-track" data-ticker>
-{% each [0, 1] as copy %}
-            <ul class="ticker-set"{% if copy === 1 %} aria-hidden="true"{% end %}>
-{% each profile.skills as skill %}
-                <li>{{ skill }}</li>
-{% end %}
-            </ul>
-{% end %}
-        </div>
-    </div>
-
-    <!-- Featured -->
-    <section id="featured" class="section featured">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="sec-label" data-reveal><span class="sec-num">01</span>// {{ sections.featured.label }}</p>
-                <h2 class="sec-title" data-split>{{ md(sections.featured.title) }}</h2>
-{% if sections.featured.intro %}
-                <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.featured.intro) }}</p>
-{% end %}
-            </header>
-
-            <div class="cases">
-{% each featured as f, i %}
-                <article id="{{ f.id }}" class="case{% if f.flip %} is-flip{% end %}" data-accent="{{ f.accent }}" style="--i:{{ i }}">
-                    <span class="case-num" aria-hidden="true" data-parallax="-0.06">{{ f.number }}</span>
-                    <div class="case-inner">
-                        <div class="case-copy">
-                            <p class="case-kicker">{{ f.number }} <span>/</span> {{ String(featured.length).padStart(2, '0') }}</p>
-                            <h3 class="case-title">{{ f.title }}</h3>
-{% if f.subtitle %}
-                            <p class="case-sub">{{ f.subtitle }}</p>
-{% end %}
-{% each f.description as para %}
-                            <p class="case-text">{{ md(para) }}</p>
-{% end %}
-{% if f.stats.length %}
-                            <dl class="stats">
-{% each f.stats as st %}
-                                <div class="stat">
-                                    <dt>{{ st.label }}</dt>
-                                    <dd{% if st.numeric %} data-count="{{ st.value }}"{% end %}>{{ st.value }}</dd>
-                                </div>
-{% end %}
-                            </dl>
-{% end %}
-{% if f.tags.length %}
-                            <div class="tags">
-{% each f.tags as t %}
-                                <span class="tag" data-accent="{{ f.accent }}"><i></i>{{ t.label }}</span>
-{% end %}
-                            </div>
-{% end %}
-{% if f.links.length %}
-                            <div class="case-links">
-{% each f.links as l, li %}
-                                <a href="{{ l.url }}"{% if l.external %} target="_blank" rel="noopener noreferrer"{% end %} class="btn {% if li === 0 %}btn--primary{% else %}btn--ghost{% end %}" data-magnetic><span>{{ l.label }}</span>{{{ l.icon }}}</a>
-{% end %}
-                            </div>
-{% end %}
+                <div class="hero-side" data-reveal="scale" style="--d:.3s">
+                    <div class="term" data-tilt>
+                        <div class="term-bar">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="term-title">{{ profile.terminal.host }} ~ $</span>
                         </div>
-
-                        <div class="case-media">
-{% if f.media.type === 'site' %}
-                            <div class="win">
-                                <div class="win-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="win-url">{{ f.media.title }}</span></div>
-                                <div class="win-body cover-stage">
-{% each f.media.covers as src, ci %}
-                                    <img class="cv cv-{{ ci }}" src="{{ src }}" alt="" loading="lazy" decoding="async" data-parallax="{{ ['0.07', '-0.05', '0.12'][ci % 3] }}" onerror="this.style.visibility='hidden'">
-{% end %}
-                                </div>
-                            </div>
-{% else if f.media.type === 'image' %}
-                            <div class="win">
-                                <div class="win-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="win-url">{{ f.media.title }}</span></div>
-                                <div class="win-body win-body--image">
-                                    <img src="{{ f.media.src }}" alt="{{ f.media.alt }}" loading="lazy" width="{{ f.media.width }}" height="{{ f.media.height }}">
-                                </div>
-                            </div>
-{% else if f.media.type === 'code' %}
-                            <div class="win">
-                                <div class="win-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="win-url">{{ f.media.title || f.media.caption }}</span></div>
-                                <div class="win-body"><pre><code class="language-{{ f.media.lang }}">{{ f.media.source }}</code></pre></div>
-                            </div>
-{% end %}
+                        <div class="term-body">
+                            <p class="tl"><span class="t-prompt">$</span><span class="t-cmd">whoami</span></p>
+                            <p class="tl tl-out">{{ profile.terminal.whoami }}</p>
+                            <p class="tl"><span class="t-prompt">$</span><span class="t-cmd">cat about.txt</span></p>
+                            <p class="tl tl-out tl-about">{{ md(profile.terminal.about) }}</p>
+                            <p class="tl"><span class="t-prompt">$</span><span class="t-cmd typed-cmd"></span><span
+                                    class="cursor-blink">▋</span></p>
                         </div>
                     </div>
-                </article>
-{% end %}
+                    {% if profile.photo %}
+                    <div class="avatar">
+                        <img src="{{ profile.photo.src }}" alt="{{ profile.photo.alt }}"
+                            width="{{ profile.photo.width }}" height="{{ profile.photo.height }}">
+                    </div>
+                    {% end %}
+                </div>
+            </div>
+            <a class="scroll-cue" href="#featured" aria-label="Scroll down"><span>scroll</span><i></i></a>
+        </section>
+
+        <div class="ticker" aria-label="Skills">
+            <div class="ticker-track" data-ticker>
+                {% each [0, 1] as copy %}
+                <ul class="ticker-set" {% if copy===1 %} aria-hidden="true" {% end %}>
+                    {% each profile.skills as skill %}
+                    <li>{{ skill }}</li>
+                    {% end %}
+                </ul>
+                {% end %}
             </div>
         </div>
-    </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section projects">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="sec-label" data-reveal><span class="sec-num">02</span>// {{ sections.projects.label }}</p>
-                <h2 class="sec-title" data-split>{{ md(sections.projects.title) }}</h2>
-{% if sections.projects.intro %}
-                <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.projects.intro) }}</p>
-{% end %}
-            </header>
+        <!-- Featured -->
+        <section id="featured" class="section featured">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="sec-label" data-reveal><span class="sec-num">01</span>// {{ sections.featured.label }}</p>
+                    <h2 class="sec-title" data-split>{{ md(sections.featured.title) }}</h2>
+                    {% if sections.featured.intro %}
+                    <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.featured.intro) }}</p>
+                    {% end %}
+                </header>
 
-{% if filterTags.length %}
-            <div class="tagdock" data-reveal role="group" aria-label="Filter projects by tag">
-                <span class="tagdock-prompt"><span class="t-prompt">$</span>grep --tag</span>
-{% each filterTags as t %}
-                <button type="button" class="tag tag--chip" data-tag="{{ t.id }}" data-accent="{{ t.accent }}" aria-pressed="false"><i></i>{{ t.label }}<b data-count-for="{{ t.id }}">{{ t.count }}</b></button>
-{% end %}
-                <button type="button" class="tagdock-clear" data-clear hidden>clear ✕</button>
-                <span class="tagdock-status" id="tagStatus" aria-live="polite"></span>
-            </div>
-{% end %}
-
-            <div class="explorer" id="explorer">
-                <ol class="xlist" aria-label="Projects">
-{% each projects as p, i %}
-                    <li>
-                        <button type="button" class="xrow" data-id="{{ p.id }}" data-tags="{{ p.tagIds.join(' ') }}" data-accent="{{ p.accent }}" aria-controls="panel-{{ p.id }}">
-                            <span class="xrow-n">{{ p.number }}</span>
-                            <span class="xrow-name">{{ p.title }}</span>
-                            <span class="xrow-meta">{{ p.statusLabel || p.badge }}</span>
-                        </button>
-                    </li>
-{% end %}
-                </ol>
-
-                <div class="xstage" id="xstage">
-{% each projects as p, i %}
-                    <article class="xpanel" id="panel-{{ p.id }}" data-id="{{ p.id }}" data-tags="{{ p.tagIds.join(' ') }}" data-accent="{{ p.accent }}">
-                        <div class="xpanel-media{% if p.code && !p.image %} is-code{% end %}{% if !p.code && !p.image %} is-empty{% end %}" data-open="{{ p.id }}">
-{% if p.image %}
-                            <img src="{{ p.image.src }}" alt="{{ p.image.alt }}" loading="lazy" width="{{ p.image.width }}" height="{{ p.image.height }}">
-{% else if p.code %}
-                            <pre><code class="language-{{ p.code.lang }}">{{ p.code.preview }}</code></pre>
-{% else %}
-                            <span class="xpanel-glyph" aria-hidden="true">{{ p.title.slice(0, 1) }}</span>
-{% end %}
-                            <span class="xpanel-index" aria-hidden="true">{{ p.number }}</span>
-                        </div>
-                        <div class="xpanel-body">
-                            <div class="xpanel-top">
-                                <span class="xpanel-path">~/projects/{{ p.id }}</span>
-                                <span class="xpanel-pills">
-{% if p.statusLabel %}
-                                    <span class="pill pill--status">{{ p.statusLabel }}</span>
-{% end %}
-{% if p.badge %}
-                                    <span class="pill pill--badge">{{ p.badge }}</span>
-{% end %}
-                                </span>
+                <div class="cases">
+                    {% each featured as f, i %}
+                    <article id="{{ f.id }}" class="case{% if f.flip %} is-flip{% end %}" data-accent="{{ f.accent }}"
+                        style="--i:{{ i }}">
+                        <span class="case-num" aria-hidden="true" data-parallax="-0.06">{{ f.number }}</span>
+                        <div class="case-inner">
+                            <div class="case-copy">
+                                <div class="case-head">
+                                    <p class="case-kicker">{{ f.number }} <span>/</span> {{
+                                        String(featured.length).padStart(2, '0') }}</p>
+                                    <h3 class="case-title">{{ f.title }}</h3>
+                                    {% if f.subtitle %}
+                                    <p class="case-sub">{{ f.subtitle }}</p>
+                                    {% end %}
+                                </div>
+                                <div class="case-body">
+                                    {% each f.description as para %}
+                                    <p class="case-text">{{ md(para) }}</p>
+                                    {% end %}
+                                </div>
+                                <div class="case-foot">
+                                    {% if f.stats.length %}
+                                    <dl class="stats">
+                                        {% each f.stats as st %}
+                                        <div class="stat">
+                                            <dt>{{ st.label }}</dt>
+                                            <dd{% if st.numeric %} data-count="{{ st.value }}" {% end %}>{{ st.value }}
+                                                </dd>
+                                        </div>
+                                        {% end %}
+                                    </dl>
+                                    {% end %}
+                                    {% if f.tags.length %}
+                                    <div class="tags">
+                                        {% each f.tags as t %}
+                                        <span class="tag" data-accent="{{ f.accent }}"><i></i>{{ t.label }}</span>
+                                        {% end %}
+                                    </div>
+                                    {% end %}
+                                    {% if f.links.length %}
+                                    <div class="case-links">
+                                        {% each f.links as l, li %}
+                                        <a href="{{ l.url }}" {% if l.external %} target="_blank"
+                                            rel="noopener noreferrer" {% end %}
+                                            class="btn {% if li === 0 %}btn--primary{% else %}btn--ghost{% end %}"
+                                            data-magnetic><span>{{ l.label }}</span>{{{ l.icon }}}</a>
+                                        {% end %}
+                                    </div>
+                                    {% end %}
+                                </div>
                             </div>
-                            <h3 class="xpanel-title">{{ p.title }}</h3>
-                            <p class="xpanel-summary">{{ md(p.summary) }}</p>
-                            <div class="tags">
-{% each p.tags as t %}
-                                <button type="button" class="tag" data-tag="{{ t.id }}" data-accent="{{ t.accent }}" aria-pressed="false"><i></i>{{ t.label }}</button>
-{% end %}
-                            </div>
-                            <div class="xpanel-actions">
-                                <button type="button" class="btn btn--primary btn--sm" data-open="{{ p.id }}"><span>cat README.md</span><kbd>↵</kbd></button>
-{% if p.primary %}
-                                <a class="btn btn--ghost btn--sm" href="{{ p.primary.url }}" target="_blank" rel="noopener noreferrer">{{{ p.primary.icon }}}<span>{{ p.primary.label }}</span></a>
-{% end %}
+
+                            <div class="case-media">
+                                {% if f.media.type === 'site' %}
+                                <div class="win">
+                                    <div class="win-bar"><span class="dot red"></span><span
+                                            class="dot yellow"></span><span class="dot green"></span><span
+                                            class="win-url">{{ f.media.title }}</span></div>
+                                    <div class="win-body cover-stage">
+                                        {% each f.media.covers as src, ci %}
+                                        <img class="cv cv-{{ ci }}" src="{{ src }}" alt="" loading="lazy"
+                                            decoding="async" data-parallax="{{ ['0.07', '-0.05', '0.12'][ci % 3] }}"
+                                            onerror="this.style.visibility='hidden'">
+                                        {% end %}
+                                    </div>
+                                </div>
+                                {% else if f.media.type === 'image' %}
+                                <div class="win">
+                                    <div class="win-bar"><span class="dot red"></span><span
+                                            class="dot yellow"></span><span class="dot green"></span><span
+                                            class="win-url">{{ f.media.title }}</span></div>
+                                    <div class="win-body win-body--image">
+                                        <img src="{{ f.media.src }}" alt="{{ f.media.alt }}" loading="lazy"
+                                            width="{{ f.media.width }}" height="{{ f.media.height }}">
+                                    </div>
+                                </div>
+                                {% else if f.media.type === 'code' %}
+                                <div class="win">
+                                    <div class="win-bar"><span class="dot red"></span><span
+                                            class="dot yellow"></span><span class="dot green"></span><span
+                                            class="win-url">{{ f.media.title || f.media.caption }}</span></div>
+                                    <div class="win-body">
+                                        <pre><code class="language-{{ f.media.lang }}">{{ f.media.source }}</code></pre>
+                                    </div>
+                                </div>
+                                {% end %}
                             </div>
                         </div>
                     </article>
-{% end %}
-                    <p class="xempty" id="xempty" hidden>no project has all of those tags<button type="button" data-clear>clear filters</button></p>
+                    {% end %}
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Explorations -->
-    <section id="explorations" class="section explorations">
-        <div class="wrap">
-            <header class="sec-head sec-head--tight">
-                <p class="sec-label" data-reveal><span class="sec-num">03</span>// {{ sections.explorations.label }}</p>
-                <h2 class="sec-title sec-title--sm" data-split>{{ md(sections.explorations.title) }}</h2>
-            </header>
-            <ul class="xplr">
-{% each explorations as e %}
-                <li>
-                    <a class="xplr-row" href="{{ e.url }}" target="_blank" rel="noopener noreferrer" data-reveal="left" style="--d:{{ Math.min(loop.index, 5) * 0.05 }}s">
-                        <span class="xplr-n">{{ e.index }}</span>
-                        <span class="xplr-name">{{ e.name }}</span>
-                        <span class="xplr-desc">{{ md(e.description) }}</span>
-                        <span class="xplr-tags">{{ e.tags.join(' · ') }}</span>
-                        {{{ icons.arrow }}}
+        <!-- Projects -->
+        <section id="projects" class="section projects">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="sec-label" data-reveal><span class="sec-num">02</span>// {{ sections.projects.label }}</p>
+                    <h2 class="sec-title" data-split>{{ md(sections.projects.title) }}</h2>
+                    {% if sections.projects.intro %}
+                    <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.projects.intro) }}</p>
+                    {% end %}
+                </header>
+
+                {% if filterTags.length %}
+                <div class="tagdock" data-reveal role="group" aria-label="Filter projects by tag">
+                    <span class="tagdock-prompt"><span class="t-prompt">$</span>grep --tag</span>
+                    {% each filterTags as t %}
+                    <button type="button" class="tag tag--chip" data-tag="{{ t.id }}" data-accent="{{ t.accent }}"
+                        aria-pressed="false"><i></i>{{ t.label }}<b data-count-for="{{ t.id }}">{{ t.count
+                            }}</b></button>
+                    {% end %}
+                    <button type="button" class="tagdock-clear" data-clear hidden>clear ✕</button>
+                    <span class="tagdock-status" id="tagStatus" aria-live="polite"></span>
+                </div>
+                {% end %}
+
+                <div class="explorer" id="explorer">
+                    <ol class="xlist" aria-label="Projects">
+                        {% each projects as p, i %}
+                        <li>
+                            <button type="button" class="xrow" data-id="{{ p.id }}" data-tags="{{ p.tagIds.join(' ') }}"
+                                data-accent="{{ p.accent }}" aria-controls="panel-{{ p.id }}">
+                                <span class="xrow-n">{{ p.number }}</span>
+                                <span class="xrow-name">{{ p.title }}</span>
+                                <span class="xrow-meta">{{ p.statusLabel || p.badge }}</span>
+                            </button>
+                        </li>
+                        {% end %}
+                    </ol>
+
+                    <div class="xstage" id="xstage">
+                        {% each projects as p, i %}
+                        <article class="xpanel" id="panel-{{ p.id }}" data-id="{{ p.id }}"
+                            data-tags="{{ p.tagIds.join(' ') }}" data-accent="{{ p.accent }}">
+                            <div class="xpanel-media{% if p.code && !p.image %} is-code{% end %}{% if !p.code && !p.image %} is-empty{% end %}"
+                                data-open="{{ p.id }}">
+                                {% if p.image %}
+                                <img src="{{ p.image.src }}" alt="{{ p.image.alt }}" loading="lazy"
+                                    width="{{ p.image.width }}" height="{{ p.image.height }}">
+                                {% else if p.code %}
+                                <pre><code class="language-{{ p.code.lang }}">{{ p.code.preview }}</code></pre>
+                                {% else %}
+                                <span class="xpanel-glyph" aria-hidden="true">{{ p.title.slice(0, 1) }}</span>
+                                {% end %}
+                                <span class="xpanel-index" aria-hidden="true">{{ p.number }}</span>
+                            </div>
+                            <div class="xpanel-body">
+                                <div class="xpanel-top">
+                                    <span class="xpanel-path">~/projects/{{ p.id }}</span>
+                                    <span class="xpanel-pills">
+                                        {% if p.statusLabel %}
+                                        <span class="pill pill--status">{{ p.statusLabel }}</span>
+                                        {% end %}
+                                        {% if p.badge %}
+                                        <span class="pill pill--badge">{{ p.badge }}</span>
+                                        {% end %}
+                                    </span>
+                                </div>
+                                <h3 class="xpanel-title">{{ p.title }}</h3>
+                                <p class="xpanel-summary">{{ md(p.summary) }}</p>
+                                <div class="tags">
+                                    {% each p.tags as t %}
+                                    <button type="button" class="tag" data-tag="{{ t.id }}" data-accent="{{ t.accent }}"
+                                        aria-pressed="false"><i></i>{{ t.label }}</button>
+                                    {% end %}
+                                </div>
+                                <div class="xpanel-actions">
+                                    <button type="button" class="btn btn--primary btn--sm"
+                                        data-open="{{ p.id }}"><span>cat README.md</span><kbd>↵</kbd></button>
+                                    {% each p.links as l %}
+                                    <a class="btn btn--ghost btn--sm" href="{{ l.url }}" target="_blank"
+                                        rel="noopener noreferrer">{{{ l.icon }}}<span>{{ l.label }}</span></a>
+                                    {% end %}
+                                </div>
+                            </div>
+                        </article>
+                        {% end %}
+                        <p class="xempty" id="xempty" hidden>no project has all of those tags<button type="button"
+                                data-clear>clear filters</button></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explorations -->
+        <section id="explorations" class="section explorations">
+            <div class="wrap">
+                <header class="sec-head sec-head--tight">
+                    <p class="sec-label" data-reveal><span class="sec-num">03</span>// {{ sections.explorations.label }}
+                    </p>
+                    <h2 class="sec-title sec-title--sm" data-split>{{ md(sections.explorations.title) }}</h2>
+                </header>
+                <ul class="xplr">
+                    {% each explorations as e %}
+                    <li>
+                        <a class="xplr-row" href="{{ e.url }}" target="_blank" rel="noopener noreferrer"
+                            data-reveal="left" style="--d:{{ Math.min(loop.index, 5) * 0.05 }}s">
+                            <span class="xplr-n">{{ e.index }}</span>
+                            <span class="xplr-name">{{ e.name }}</span>
+                            <span class="xplr-desc">{{ md(e.description) }}</span>
+                            <span class="xplr-tags">{{ e.tags.join(' · ') }}</span>
+                            {{{ icons.arrow }}}
+                        </a>
+                    </li>
+                    {% end %}
+                </ul>
+            </div>
+        </section>
+
+        <!-- Writing -->
+        <section id="writing" class="section writing">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="sec-label" data-reveal><span class="sec-num">04</span>// {{ sections.writing.label }}</p>
+                    <h2 class="sec-title" data-split>{{ md(sections.writing.title) }}</h2>
+                    {% if sections.writing.intro %}
+                    <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.writing.intro) }}</p>
+                    {% end %}
+                </header>
+                <div class="wgrid">
+                    {% each writing as w, i %}
+                    <a class="wcard{% if w.featured %} wcard--featured{% end %}" href="{{ w.url }}" target="_blank"
+                        rel="noopener noreferrer" data-accent="{{ w.accent }}" data-reveal style="--d:{{ i * 0.08 }}s">
+                        <div class="wcard-cover">
+                            <span class="wcard-fallback" aria-hidden="true">{{ w.category }}</span>
+                            {% if w.cover %}
+                            <img src="{{ w.cover }}" alt="" loading="lazy" decoding="async"
+                                onerror="this.style.display='none'">
+                            {% end %}
+                        </div>
+                        <div class="wcard-body">
+                            <span class="wcard-cat">{{ w.category }}</span>
+                            <h3>{{ w.title }}</h3>
+                            <p>{{ md(w.summary) }}</p>
+                            <span class="wcard-read">Read on {{ w.host }} <span aria-hidden="true">→</span></span>
+                        </div>
                     </a>
-                </li>
-{% end %}
-            </ul>
-        </div>
-    </section>
+                    {% end %}
+                </div>
+                {% if sections.writing.moreUrl %}
+                <div class="wmore">
+                    <a href="{{ sections.writing.moreUrl }}" target="_blank" rel="noopener noreferrer"
+                        class="btn btn--ghost" data-magnetic><span>{{ sections.writing.moreLabel }}</span>{{{
+                        icons.arrow }}}</a>
+                </div>
+                {% end %}
+            </div>
+        </section>
 
-    <!-- Writing -->
-    <section id="writing" class="section writing">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="sec-label" data-reveal><span class="sec-num">04</span>// {{ sections.writing.label }}</p>
-                <h2 class="sec-title" data-split>{{ md(sections.writing.title) }}</h2>
-{% if sections.writing.intro %}
-                <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.writing.intro) }}</p>
-{% end %}
-            </header>
-            <div class="wgrid">
-{% each writing as w, i %}
-                <a class="wcard{% if w.featured %} wcard--featured{% end %}" href="{{ w.url }}" target="_blank" rel="noopener noreferrer" data-accent="{{ w.accent }}" data-reveal style="--d:{{ i * 0.08 }}s">
-                    <div class="wcard-cover">
-                        <span class="wcard-fallback" aria-hidden="true">{{ w.category }}</span>
-{% if w.cover %}
-                        <img src="{{ w.cover }}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
-{% end %}
-                    </div>
-                    <div class="wcard-body">
-                        <span class="wcard-cat">{{ w.category }}</span>
-                        <h3>{{ w.title }}</h3>
-                        <p>{{ md(w.summary) }}</p>
-                        <span class="wcard-read">Read on {{ w.host }} <span aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-{% end %}
+        <!-- Contact -->
+        <section id="contact" class="section contact">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="sec-label" data-reveal><span class="sec-num">05</span>// {{ sections.contact.label }}</p>
+                    <h2 class="sec-title sec-title--xl" data-split>{{ md(sections.contact.title) }}</h2>
+                    {% if sections.contact.intro %}
+                    <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.contact.intro) }}</p>
+                    {% end %}
+                </header>
+                <div class="mail" data-reveal>
+                    <span class="mail-prompt"><span class="t-prompt">$</span>mail</span>
+                    <a class="mail-addr" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+                    <button type="button" class="mail-copy" data-copy="{{ profile.email }}">{{{ icons.copy }}}{{{
+                        icons.check }}}<span>copy</span></button>
+                </div>
+                <div class="plinks">
+                    {% each profile.links as l, i %}
+                    <a class="plink" href="{{ l.url }}" target="_blank" rel="noopener noreferrer" data-reveal
+                        style="--d:{{ i * 0.08 }}s" data-magnetic>{{{ l.icon }}}<span>{{ l.label }}</span>{{{
+                        icons.arrow }}}</a>
+                    {% end %}
+                </div>
             </div>
-{% if sections.writing.moreUrl %}
-            <div class="wmore">
-                <a href="{{ sections.writing.moreUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" data-magnetic><span>{{ sections.writing.moreLabel }}</span>{{{ icons.arrow }}}</a>
-            </div>
-{% end %}
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section contact">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="sec-label" data-reveal><span class="sec-num">05</span>// {{ sections.contact.label }}</p>
-                <h2 class="sec-title sec-title--xl" data-split>{{ md(sections.contact.title) }}</h2>
-{% if sections.contact.intro %}
-                <p class="sec-intro" data-reveal style="--d:.15s">{{ md(sections.contact.intro) }}</p>
-{% end %}
-            </header>
-            <div class="mail" data-reveal>
-                <span class="mail-prompt"><span class="t-prompt">$</span>mail</span>
-                <a class="mail-addr" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-                <button type="button" class="mail-copy" data-copy="{{ profile.email }}">{{{ icons.copy }}}{{{ icons.check }}}<span>copy</span></button>
-            </div>
-            <div class="plinks">
-{% each profile.links as l, i %}
-                <a class="plink" href="{{ l.url }}" target="_blank" rel="noopener noreferrer" data-reveal style="--d:{{ i * 0.08 }}s" data-magnetic>{{{ l.icon }}}<span>{{ l.label }}</span>{{{ icons.arrow }}}</a>
-{% end %}
-            </div>
-        </div>
-    </section>
+        </section>
 
     </main>
 
     <footer class="footer">
         <div class="footer-row">
-{% each footer as item, i %}
-{% if i > 0 %}
+            {% each footer as item, i %}
+            {% if i > 0 %}
             <span class="footer-sep">·</span>
-{% end %}
-{% if item.url %}
+            {% end %}
+            {% if item.url %}
             <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }}</a>
-{% else %}
+            {% else %}
             <span>{{ item.text }}</span>
-{% end %}
-{% end %}
+            {% end %}
+            {% end %}
             <span class="footer-sep">·</span>
             <a href="#about">back to top ↑</a>
         </div>
     </footer>
 
     <!-- Project detail windows -->
-{% each projects as p, i %}
-    <dialog class="pdialog" id="dlg-{{ p.id }}" data-id="{{ p.id }}" data-accent="{{ p.accent }}" aria-labelledby="dlg-{{ p.id }}-title">
+    {% each projects as p, i %}
+    <dialog class="pdialog" id="dlg-{{ p.id }}" data-id="{{ p.id }}" data-accent="{{ p.accent }}"
+        aria-labelledby="dlg-{{ p.id }}-title">
         <div class="pdialog-window">
             <div class="term-bar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -413,11 +467,12 @@
             </div>
             <div class="pdialog-stage">
                 <div class="pdialog-hero">
-{% if p.image %}
-                    <img src="{{ p.image.src }}" alt="{{ p.image.alt }}" width="{{ p.image.width }}" height="{{ p.image.height }}">
-{% else %}
+                    {% if p.image %}
+                    <img src="{{ p.image.src }}" alt="{{ p.image.alt }}" width="{{ p.image.width }}"
+                        height="{{ p.image.height }}">
+                    {% else %}
                     <span class="pdialog-glyph" aria-hidden="true">{{ p.title.slice(0, 1) }}</span>
-{% end %}
+                    {% end %}
                     <div class="pdialog-peek"><span>{{ p.number }}</span>{{ p.title }}</div>
                 </div>
                 <div class="pdialog-scroll">
@@ -426,35 +481,39 @@
                         <div class="pdialog-head">
                             <h3 id="dlg-{{ p.id }}-title">{{ p.title }}</h3>
                             <div class="pdialog-pills">
-{% if p.statusLabel %}
+                                {% if p.statusLabel %}
                                 <span class="pill pill--status">{{ p.statusLabel }}</span>
-{% end %}
-{% if p.badge %}
+                                {% end %}
+                                {% if p.badge %}
                                 <span class="pill pill--badge">{{ p.badge }}</span>
-{% end %}
+                                {% end %}
                             </div>
                         </div>
-{% each p.description as para %}
+                        {% each p.description as para %}
                         <p class="pdialog-text">{{ md(para) }}</p>
-{% end %}
-{% if p.code %}
+                        {% end %}
+                        {% if p.code %}
                         <div class="code-block">
-                            <div class="code-header"><span class="code-lang">{{ p.code.lang }}</span><span class="code-caption">{{ p.code.caption }}</span></div>
+                            <div class="code-header"><span class="code-lang">{{ p.code.lang }}</span><span
+                                    class="code-caption">{{ p.code.caption }}</span></div>
                             <pre><code class="language-{{ p.code.lang }}">{{ p.code.source }}</code></pre>
                         </div>
-{% end %}
+                        {% end %}
                         <div class="tags">
-{% each p.tags as t %}
-                            <button type="button" class="tag" data-tag="{{ t.id }}" data-accent="{{ t.accent }}"><i></i>{{ t.label }}</button>
-{% end %}
+                            {% each p.tags as t %}
+                            <button type="button" class="tag" data-tag="{{ t.id }}"
+                                data-accent="{{ t.accent }}"><i></i>{{ t.label }}</button>
+                            {% end %}
                         </div>
-{% if p.links.length %}
+                        {% if p.links.length %}
                         <div class="pdialog-links">
-{% each p.links as l, li %}
-                            <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn {% if li === 0 %}btn--primary{% else %}btn--ghost{% end %}"><span>{{ l.label }}</span>{{{ l.icon }}}</a>
-{% end %}
+                            {% each p.links as l, li %}
+                            <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer"
+                                class="btn {% if li === 0 %}btn--primary{% else %}btn--ghost{% end %}"><span>{{ l.label
+                                    }}</span>{{{ l.icon }}}</a>
+                            {% end %}
                         </div>
-{% end %}
+                        {% end %}
                     </div>
                 </div>
             </div>
@@ -465,14 +524,15 @@
             </div>
         </div>
     </dialog>
-{% end %}
+    {% end %}
 
     <!-- Command palette -->
     <dialog class="palette" id="palette" aria-label="Command palette">
         <div class="palette-box">
             <div class="palette-input">
                 <span class="t-prompt">❯</span>
-                <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="jump to a section, open a project, filter by tag..." aria-label="Command">
+                <input id="paletteInput" type="text" autocomplete="off" spellcheck="false"
+                    placeholder="jump to a section, open a project, filter by tag..." aria-label="Command">
                 <kbd>esc</kbd>
             </div>
             <ul class="palette-list" id="paletteList" role="listbox"></ul>
@@ -495,4 +555,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
     <script type="module" src="assets/js/main.js?v={{ jsHash }}"></script>
 </body>
+
 </html>
