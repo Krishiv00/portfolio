@@ -296,6 +296,7 @@ window.Display(); // That's it.`,
         },
         tags: ['graphics', 'games'],
         links: [
+            { label: 'Docs', url: 'https://krishiv00.github.io/GLIM/', icon: icons.pen },
             { label: 'GitHub', url: 'https://github.com/Krishiv00/GLIM', icon: icons.github },
         ],
     },

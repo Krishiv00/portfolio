@@ -359,6 +359,8 @@ async function build({ out }) {
     }
 
     writeFileSync(join(tmp, 'index.html'), page);
+    writeFileSync(join(tmp, '.nojekyll'), '');
+
     const sitemap = join(tmp, 'sitemap.xml');
     if (existsSync(sitemap)) {
         const today = new Date().toISOString().slice(0, 10);
