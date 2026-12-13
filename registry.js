@@ -283,7 +283,8 @@ export const projects = [
 gl::Window window(1280, 720, "My Game", gl::Mode::Mode3D);
 
 // Load shader
-gl::Shader shader("vert.glsl", "frag.glsl");
+gl::Shader shader;
+(void)shader.LoadFromFile("vert.glsl", "frag.glsl");
 
 // Define vertex layout - no stride math, ever
 gl::VertexArray vertices(gl::PrimitiveType::Triangles);
