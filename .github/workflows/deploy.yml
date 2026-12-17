@@ -1,0 +1,60 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up deploy worktree
+        run: |
+          git fetch --depth=1 origin deploy 2>/dev/null || true
+
+          if git show-ref --verify --quiet refs/remotes/origin/deploy; then
+            git worktree add /tmp/wt-deploy deploy
+          else
+            git worktree add --orphan -b deploy /tmp/wt-deploy
+          fi
+
+      - name: Run build
+        run: node scripts/build.js --strict
+
+      - name: Deploy to deploy branch
+        run: |
+          cd /tmp/wt-deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -r "$GITHUB_WORKSPACE"/dist/. .
+
+          git add -A
+          git diff --cached --quiet && echo "No changes to deploy" && exit 0
+          if git rev-parse --verify -q HEAD >/dev/null; then
+            git commit --amend --reset-author -m "Deploy: $(date -u '+%Y-%m-%d %H:%M UTC')"
+          else
+            git commit -m "Deploy: $(date -u '+%Y-%m-%d %H:%M UTC')"
+          fi
+          git push origin deploy --force
