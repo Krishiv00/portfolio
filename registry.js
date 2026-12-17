@@ -317,6 +317,25 @@ window.Display(); // That's it.`,
         ],
     },
     {
+        id: 'path-tracer',
+        title: 'GPU Path Tracer',
+        accent: 'red',
+        summary: 'Real-time GPU path tracer with a built-in scene editor, progressive rendering, and a two-level BVH acceleration structure.',
+        description: [
+            'A real-time, interactive GPU path tracer written in C++ and GLSL, with a built-in scene editor. Load OBJ models with materials, move, rotate and scale objects, manipulate lights, and watch the image progressively converge. It features two switchable renderers: a fast rasterizer for scene editing and a progressive path tracer for final rendering.',
+            'The renderer implements next event estimation, multiple importance sampling with the power heuristic, power-weighted light selection, solid angle sampling for sphere lights, and Russian roulette path termination. Materials support Lambertian diffuse and mirror reflection, mixed stochastically by roughness. A procedural sky provides environment lighting, with the option to disable it and illuminate the scene using emissive geometry alone.',
+            'Built on GLIM, the project also serves as a real-world application of the framework.'
+        ],
+        image: {
+            src: 'assets/images/path-tracer.webp',
+            alt: 'GPU path tracer built in C++ and GLSL with progressive rendering and a scene editor'
+        },
+        tags: ['graphics', 'performance', 'systems'],
+        links: [
+            { label: 'GitHub', url: 'https://github.com/Krishiv00/path-tracing', icon: icons.github }
+        ],
+    },
+    {
         id: 'graph-plotter',
         title: 'Graph Plotter',
         accent: 'blue',
@@ -329,21 +348,6 @@ window.Display(); // That's it.`,
         tags: ['graphics', 'parsing'],
         links: [
             { label: 'GitHub', url: 'https://github.com/Krishiv00/Graph-Plotter', icon: icons.github },
-        ],
-    },
-    {
-        id: 'terrain',
-        title: 'Isometric Terrain Generator',
-        accent: 'amber',
-        summary: 'A voxel world projected into isometric view by hand, with live noise sliders, occlusion and frustum culling.',
-        description: [
-            'A 3D procedural terrain renderer that projects a voxel world into isometric view using manual coordinate transformation - built before diving into proper 3D rendering techniques.',
-            'A side panel of live sliders controls noise parameters; the terrain updates in real time. Includes sky gradient and star rendering. A visibility map skips occluded tiles, and frustum culling skips off-screen geometry.',
-        ],
-        image: { src: 'assets/images/terrain.webp', alt: 'Isometric procedural terrain generator in C++ with real-time noise parameter controls' },
-        tags: ['graphics', 'performance'],
-        links: [
-            { label: 'GitHub', url: 'https://github.com/Krishiv00', icon: icons.github },
         ],
     },
 ];
@@ -365,9 +369,9 @@ export const explorations = [
         tags: ['Systems', 'Performance'],
     },
     {
-        name: 'GPU Path Tracer',
-        description: 'Ray-traced renderer with custom scene format, now being rebuilt as a GLIM showcase',
-        tags: ['Graphics', 'OpenGL', 'Compute Shaders'],
+        name: 'Isometric Terrain Generator',
+        description: 'Procedural voxel terrain renderer with manual isometric projection, live noise controls, occlusion culling and frustum culling.',
+        tags: ['Graphics', 'C++', 'Procedural Generation', 'Performance'],
     },
     {
         name: '2D Physics Engine',
