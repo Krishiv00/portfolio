@@ -205,16 +205,16 @@ export const featured = [
     {
         id: 'chess',
         title: 'Chess++',
-        subtitle: 'A 3000 Elo engine that grew into a full chess app',
+        subtitle: 'A 3100 Elo engine that grew into a full chess app',
         accent: 'amber',
         description: [
-            'A chess engine written from scratch in C++, rated 3000 Elo in blitz gauntlets against limited-strength Stockfish. Bitboards with magic attack generation, fully legal move generation, and a search built from the techniques of competitive engines: null-move pruning, late move reductions, singular extensions, and a lock-free transposition table shared across Lazy SMP threads.',
+            'A chess engine written from scratch in C++, rated 3100 Elo in blitz gauntlets against limited-strength Stockfish. Bitboards with magic attack generation, fully legal move generation, and a search built from the techniques of competitive engines: null-move pruning, late move reductions, singular extensions, and a lock-free transposition table shared across Lazy SMP threads.',
             'Around it grew a complete SFML 3 app: drag-and-drop play with animations, arrows, a live evaluation bar, inspection mode, themes that recreate Lichess and Chess.com, and sound. Play the engine, a friend on the same screen, or a friend online - found automatically on the LAN, or through a small relay with short game codes.',
             'The same engine also ships as a UCI executable for Arena or Cute Chess, and a benchmark tool plays two builds against each other and reports Elo with confidence intervals before any change lands.',
         ],
         stats: [
-            { value: 3000, label: 'estimated Blitz Elo' },
-            { value: 3500, label: 'opening book positions' },
+            { value: 3100, label: 'Blitz Elo' },
+            { value: 8200, label: 'opening book positions' },
             { value: 3, label: 'ways to play' },
         ],
         tags: ['C++', 'SFML', 'Bitboards', 'Lazy SMP', 'UCI'],
